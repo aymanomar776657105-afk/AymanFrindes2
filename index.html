@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>hacked</title>
+<style>
+  :root{ --bg:#0b0b0f; --red:#e03b3b; --muted:#f3f3f3; --accent:#ffd24d; }
+  html,body{ height:100%; margin:0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background:var(--bg); color:var(--muted); }
+  .screen{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100%;
+    padding:20px;
+    box-sizing:border-box;
+  }
+  .card{
+    width:100%;
+    max-width:720px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));
+    border-radius:12px;
+    padding:28px;
+    text-align:center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    transform: translateY(0);
+  }
+  h1{ margin:0 0 10px; font-size:28px; color:var(--accent); }
+  p.big{ font-size:18px; margin:0 0 18px; color:#fff; }
+  .fake{
+    font-weight:700;
+    color:var(--red);
+    font-size:20px;
+    margin:8px 0 18px;
+  }
+  .reveal{
+    background:#111;
+    color:var(--accent);
+    padding:10px 14px;
+    border-radius:8px;
+    display:inline-block;
+    cursor:pointer;
+    text-decoration:none;
+    border:2px solid rgba(255,255,255,0.03);
+    font-weight:600;
+  }
+  .small{ font-size:13px; color:#cfcfcf; margin-top:14px; }
+  /* full-screen dramatic text */
+  .dramatic{
+    font-size:34px;
+    font-weight:800;
+    letter-spacing:1px;
+    margin: 10px 0 6px;
+  }
+  @media (max-width:420px){
+    .dramatic{ font-size:24px; }
+    h1{ font-size:22px; }
+  }
+</style>
+</head>
+<body>
+  <div class="screen">
+    <div class="card" role="dialog" aria-labelledby="title" aria-describedby="desc">
+      <h1 id="title"> System Alert</h1>
+      <div class="dramatic">Your device has been successfully hacked</div>
+      <div class="fake">This will result in the third party(vivo 23Y) having access to all your data.</div>
+      <!-- <p class="big">انتظر... جاري الاتصال بالـ 404 🕵️‍♂️</p> -->
+
+      <!-- <button class="reveal" id="revealBtn">اكتشف المفاجأة</button> -->
+
+      <!-- <p class="small">ملاحظة: دي **مقلب harmless** — مش اختراق حقيقي. تم عملها للضحك فقط 😉</p> -->
+    </div>
+  </div>
+
+<script>
+  const btn = document.getElementById('revealBtn');
+  btn.addEventListener('click', () => {
+    // بعد الضغط نغيّر النص ليوضح المقلب ونظهر زر للعودة
+    // document.querySelector('.dramatic').textContent = "مقلب!";
+    document.querySelector('.fake').textContent = "ده مش اختراق حقيقي — مجرد هزار 😄";
+    document.querySelector('.big').textContent = "لو صاحبك خايف، دلوقتي تقدر تقولله: ههههه كنت بجرب حاجة بس";
+    btn.textContent = "خلاص رجعه تاني";
+    btn.onclick = () => { window.location.reload(); };
+  });
+
+  // لمنع المستخدم من عمل scroll وتشتيت الانتباه
+  window.addEventListener('touchmove', function(e){ e.preventDefault(); }, {passive:false});
+</script>
+</body>
+</html>
